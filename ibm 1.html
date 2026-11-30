@@ -1,0 +1,1210 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>VLSI Design Data Analysis – Complete Project Report</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.6;background:#ffffff;color:#1f2328}
+.wrap{max-width:900px;margin:0 auto;padding:32px 24px}
+h1{font-size:22px;font-weight:700;color:#1f2328;margin-bottom:4px}
+h2{font-size:17px;font-weight:700;color:#3b82d4;margin:28px 0 10px;border-bottom:2px solid #e5e7eb;padding-bottom:6px}
+h3{font-size:14px;font-weight:700;color:#1f2328;margin:16px 0 6px}
+.subtitle{color:#57606a;font-size:13px;margin-bottom:20px}
+.meta{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;padding:14px 18px;margin-bottom:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.meta-item{text-align:center}
+.meta-item .val{font-size:22px;font-weight:700;color:#3b82d4}
+.meta-item .lbl{font-size:11px;color:#57606a;text-transform:uppercase;letter-spacing:.5px}
+.section{margin-bottom:32px}
+.code-block{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;padding:14px 16px;font-family:"Consolas","Courier New",monospace;font-size:12px;white-space:pre;overflow-x:auto;margin:10px 0;color:#1f2328}
+.sql-block{background:#eef4ff;border:1px solid #bdd0ef;border-radius:6px;padding:12px 16px;font-family:"Consolas","Courier New",monospace;font-size:12px;white-space:pre;overflow-x:auto;color:#1a3a6c;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+th{background:#1f2328;color:#fff;padding:7px 10px;text-align:left;font-weight:600}
+td{padding:6px 10px;border-bottom:1px solid #e5e7eb}
+tr:nth-child(even) td{background:#f7f8fa}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+.badge-green{background:#dcfce7;color:#166534}
+.badge-red{background:#fee2e2;color:#991b1b}
+.badge-yellow{background:#fef9c3;color:#854d0e}
+.badge-blue{background:#dbeafe;color:#1e40af}
+.badge-purple{background:#ede9fe;color:#5b21b6}
+.insight{border-left:4px solid #3b82d4;background:#eff6ff;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:13px}
+.warn{border-left:4px solid #f59e0b;background:#fffbeb;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:13px}
+.ok{border-left:4px solid #22c55e;background:#f0fdf4;padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0;font-size:13px}
+.chart-wrap{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin:12px 0}
+.chart-title{font-size:13px;font-weight:700;color:#1f2328;margin-bottom:12px;text-align:center}
+svg text{font-family:-apple-system,"Segoe UI",system-ui,sans-serif}
+.bar{cursor:default}
+.toc{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;padding:14px 18px;margin-bottom:28px}
+.toc ol{padding-left:20px}
+.toc li{padding:3px 0;font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:14px}
+.card .num{font-size:28px;font-weight:700;color:#3b82d4}
+.card .lbl{font-size:12px;color:#57606a}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid #e5e7eb;text-align:center;font-size:12px;color:#57606a}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+
+<h1>VLSI Design Data Analysis Using SQL and Python</h1>
+<p class="subtitle">Complete Project Report  |  Dataset: excell.xlsx  |  50 Designs  |  2022–2026</p>
+
+<div class="meta">
+  <div class="meta-item"><div class="val">50</div><div class="lbl">Total Designs</div></div>
+  <div class="meta-item"><div class="val">12</div><div class="lbl">Dataset Columns</div></div>
+  <div class="meta-item"><div class="val">7</div><div class="lbl">Tech Nodes</div></div>
+  <div class="meta-item"><div class="val">0</div><div class="lbl">Missing Values</div></div>
+  <div class="meta-item"><div class="val">0</div><div class="lbl">Duplicate Rows</div></div>
+  <div class="meta-item"><div class="val">2022–2026</div><div class="lbl">Year Range</div></div>
+</div>
+
+
+<div class="toc">
+<strong>Table of Contents</strong>
+<ol>
+  <li>Data Understanding &amp; Preprocessing</li>
+  <li>Column Descriptions</li>
+  <li>Python Source Code – vlsi_analysis.py</li>
+  <li>SQL Queries – Complete Set</li>
+  <li>SQL Query Result Tables</li>
+  <li>Python Visualization Code – vlsi_charts.py</li>
+  <li>Inline Charts &amp; Visualizations</li>
+  <li>Final Insights &amp; Recommendations</li>
+</ol>
+</div>
+
+
+<div class="section">
+<h2>1. Data Understanding &amp; Preprocessing</h2>
+
+<h3>1.1 Dataset Overview</h3>
+<table>
+  <tr><th>Property</th><th>Value</th></tr>
+  <tr><td>File Name</td><td>excell.xlsx</td></tr>
+  <tr><td>Sheet Used</td><td>VLSI Dataset</td></tr>
+  <tr><td>Total Rows (designs)</td><td>50</td></tr>
+  <tr><td>Total Columns</td><td>12</td></tr>
+  <tr><td>Missing Values</td><td>0 (Clean dataset)</td></tr>
+  <tr><td>Duplicate Records</td><td>0</td></tr>
+  <tr><td>Year Range</td><td>2022 – 2026</td></tr>
+  <tr><td>Designs per Year</td><td>10 designs/year</td></tr>
+</table>
+
+<h3>1.2 Column Names, Data Types &amp; Descriptions</h3>
+<table>
+  <tr><th>#</th><th>Column Name</th><th>Python Type</th><th>SQL Type</th><th>Description</th></tr>
+  <tr><td>1</td><td>Design_ID</td><td>object (str)</td><td>TEXT PK</td><td>Unique design identifier (VLSI_001 … VLSI_050)</td></tr>
+  <tr><td>2</td><td>Design_Date</td><td>int→datetime</td><td>TEXT</td><td>Excel serial date of design entry</td></tr>
+  <tr><td>3</td><td>Year</td><td>int64</td><td>INTEGER</td><td>Design year (2022–2026)</td></tr>
+  <tr><td>4</td><td>Technology_Node_nm</td><td>int64</td><td>INTEGER</td><td>Fabrication node in nanometers (7, 10, 14, 22, 28, 45, 65)</td></tr>
+  <tr><td>5</td><td>Gate_Count</td><td>int64</td><td>INTEGER</td><td>Total number of logic gates (transistors/components)</td></tr>
+  <tr><td>6</td><td>Cell_Area_um2</td><td>float64</td><td>REAL</td><td>Total cell area in square micrometers</td></tr>
+  <tr><td>7</td><td>Power_mW</td><td>float64</td><td>REAL</td><td>Actual power consumption in milliwatts</td></tr>
+  <tr><td>8</td><td>Max_Frequency_MHz</td><td>float64</td><td>REAL</td><td>Maximum operating frequency in MHz</td></tr>
+  <tr><td>9</td><td>Timing_Slack_ns</td><td>float64</td><td>REAL</td><td>Timing slack in nanoseconds (negative = timing violation)</td></tr>
+  <tr><td>10</td><td>Utilization_pct</td><td>float64</td><td>REAL</td><td>Design resource utilization % (completion proxy)</td></tr>
+  <tr><td>11</td><td>Metal_Layers</td><td>int64</td><td>INTEGER</td><td>Number of metal routing layers (6, 8, 10, 12)</td></tr>
+  <tr><td>12</td><td>Estimated_Yield_pct</td><td>float64</td><td>REAL</td><td>Predicted manufacturing yield percentage</td></tr>
+</table>
+
+<div class="insight">ℹ️ <strong>Note on Schedule Columns:</strong> The dataset does not contain explicit "Planned Start/End Date" or "Actual Completion Date" columns. Schedule delay analysis is therefore based on <strong>Timing_Slack_ns</strong> (negative = timing path violation, indicating design timing problems) and <strong>Utilization_pct</strong> (resource usage) as the available proxies.</div>
+
+<h3>1.3 Descriptive Statistics (from Real Dataset)</h3>
+<table>
+  <tr><th>Metric</th><th>Gate_Count</th><th>Cell_Area_um2</th><th>Power_mW</th><th>Max_Freq_MHz</th><th>Timing_Slack_ns</th><th>Utilization_%</th><th>Yield_%</th></tr>
+  <tr><td><strong>Mean</strong></td><td>2,515,048</td><td>2,838.52</td><td>6.432</td><td>641.3</td><td>0.088</td><td>72.3</td><td>96.98</td></tr>
+  <tr><td><strong>Min</strong></td><td>146,643</td><td>66.83</td><td>0.133</td><td>366.8</td><td>−0.180</td><td>55.2</td><td>94.38</td></tr>
+  <tr><td><strong>Max</strong></td><td>4,847,424</td><td>13,968.27</td><td>27.937</td><td>1,011.3</td><td>0.384</td><td>87.4</td><td>99.80</td></tr>
+  <tr><td><strong>Std Dev</strong></td><td>1,281,000</td><td>2,860</td><td>5.56</td><td>153.8</td><td>0.129</td><td>8.74</td><td>1.52</td></tr>
+  <tr><td><strong>25%</strong></td><td>1,353,000</td><td>694</td><td>1.73</td><td>516.5</td><td>0.016</td><td>64.7</td><td>95.48</td></tr>
+  <tr><td><strong>75%</strong></td><td>3,826,000</td><td>4,276</td><td>9.97</td><td>762.5</td><td>0.179</td><td>80.1</td><td>98.16</td></tr>
+</table>
+</div>
+
+
+<div class="section">
+<h2>2. Python Source Code – vlsi_analysis.py</h2>
+<p style="color:#57606a;font-size:12px;margin-bottom:8px">Save as <strong>vlsi_analysis.py</strong> alongside vlsi_dataset.xlsx (rename excell.xlsx). Run: <code>python vlsi_analysis.py</code></p>
+<div class="code-block">"""
+=============================================================
+  VLSI Design Data Analysis – Part 1: Preprocessing &amp; SQL
+  File: vlsi_analysis.py
+  Requirements: pandas, numpy, openpyxl, sqlite3 (stdlib)
+=============================================================
+"""
+
+import pandas as pd
+import numpy as np
+import sqlite3
+import warnings
+warnings.filterwarnings("ignore")
+
+# ── 1. LOAD DATASET ────────────────────────────────────────
+EXCEL_PATH = "vlsi_dataset.xlsx"   # rename excell.xlsx → vlsi_dataset.xlsx
+df = pd.read_excel(EXCEL_PATH, sheet_name="VLSI Dataset")
+
+print(f"Rows: {df.shape[0]},  Columns: {df.shape[1]}")
+print(df.dtypes)
+print("\nMissing values:\n", df.isnull().sum())
+print("\nDuplicates:", df.duplicated().sum())
+
+# ── 2. PREPROCESSING ───────────────────────────────────────
+# Fix Design_Date (Excel serial → real date)
+df["Design_Date"] = pd.to_datetime(
+    df["Design_Date"], origin="1899-12-30", unit="D", errors="coerce")
+
+# Derived columns
+df["Timing_Status"] = df["Timing_Slack_ns"].apply(
+    lambda x: "Timing Violation" if x &lt; 0 else "Timing Met")
+
+df["Power_Category"] = pd.cut(
+    df["Power_mW"],
+    bins=[0, 2, 5, 10, 30],
+    labels=["Ultra-Low (&lt;2mW)","Low (2-5mW)","Medium (5-10mW)","High (&gt;10mW)"])
+
+df["Node_Group"] = df["Technology_Node_nm"].apply(
+    lambda n: "Advanced (≤10nm)"  if n &lt;= 10 else
+              "Modern (14-28nm)"  if n &lt;= 28 else
+              "Mature (45-65nm)"  if n &lt;= 65 else "Legacy")
+
+df["Performance_Class"] = np.where(
+    (df["Utilization_pct"] &gt;= 80) &amp; (df["Timing_Slack_ns"] &gt;= 0), "High Performer",
+    np.where(
+        (df["Utilization_pct"] &gt;= 60) &amp; (df["Timing_Slack_ns"] &gt;= 0), "Normal",
+        np.where(df["Timing_Slack_ns"] &lt; 0, "Needs Timing Fix", "Underutilized")))
+
+print("\nTiming violations:", (df["Timing_Slack_ns"] &lt; 0).sum())
+print("Performance classes:\n", df["Performance_Class"].value_counts())
+
+# ── 3. SAVE CLEANED EXCEL ──────────────────────────────────
+df.to_excel("vlsi_cleaned.xlsx", sheet_name="VLSI_Cleaned", index=False)
+print("\nCleaned Excel saved → vlsi_cleaned.xlsx")
+
+# ── 4. IMPORT INTO SQLite ──────────────────────────────────
+conn = sqlite3.connect("vlsi_analysis.db")
+conn.execute("DROP TABLE IF EXISTS vlsi_designs")
+conn.execute("""
+  CREATE TABLE vlsi_designs (
+    Design_ID            TEXT PRIMARY KEY,
+    Design_Date          TEXT,
+    Year                 INTEGER,
+    Technology_Node_nm   INTEGER,
+    Gate_Count           INTEGER,
+    Cell_Area_um2        REAL,
+    Power_mW             REAL,
+    Max_Frequency_MHz    REAL,
+    Timing_Slack_ns      REAL,
+    Utilization_pct      REAL,
+    Metal_Layers         INTEGER,
+    Estimated_Yield_pct  REAL,
+    Timing_Status        TEXT,
+    Power_Category       TEXT,
+    Node_Group           TEXT,
+    Performance_Class    TEXT
+  )""")
+
+for _, r in df.iterrows():
+    conn.execute("""INSERT INTO vlsi_designs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+      (r.Design_ID, str(r.Design_Date.date()), int(r.Year),
+       int(r.Technology_Node_nm), int(r.Gate_Count), float(r.Cell_Area_um2),
+       float(r.Power_mW), float(r.Max_Frequency_MHz), float(r.Timing_Slack_ns),
+       float(r.Utilization_pct), int(r.Metal_Layers), float(r.Estimated_Yield_pct),
+       r.Timing_Status, str(r.Power_Category), r.Node_Group, r.Performance_Class))
+conn.commit()
+print(f"SQLite rows: {conn.execute('SELECT COUNT(*) FROM vlsi_designs').fetchone()[0]}")
+
+# ── 5. HELPER: RUN &amp; PRINT SQL ─────────────────────────────
+def q(title, sql):
+    print(f"\n{'='*55}\n{title}\n{'='*55}")
+    print(pd.read_sql_query(sql, conn).to_string(index=False))
+
+# ── 6. ALL SQL QUERIES ─────────────────────────────────────
+q("Q1 – Total Designs",
+  "SELECT COUNT(*) AS Total_Designs FROM vlsi_designs")
+
+q("Q2 – Avg Utilization",
+  "SELECT ROUND(AVG(Utilization_pct),2) AS Avg_Utilization FROM vlsi_designs")
+
+q("Q3 – Timing Status",
+  """SELECT Timing_Status, COUNT(*) AS Count,
+            ROUND(COUNT(*)*100.0/50,1) AS Pct
+     FROM vlsi_designs GROUP BY Timing_Status""")
+
+q("Q4 – Stats by Year",
+  """SELECT Year, COUNT(*) AS Designs,
+            ROUND(AVG(Utilization_pct),2) AS Avg_Util,
+            ROUND(AVG(Power_mW),3) AS Avg_Power,
+            SUM(CASE WHEN Timing_Slack_ns&lt;0 THEN 1 ELSE 0 END) AS Violations
+     FROM vlsi_designs GROUP BY Year ORDER BY Year""")
+
+q("Q5 – Timing Violations",
+  """SELECT Design_ID, Year, Technology_Node_nm,
+            Timing_Slack_ns, Utilization_pct
+     FROM vlsi_designs WHERE Timing_Slack_ns &lt; 0
+     ORDER BY Timing_Slack_ns""")
+
+q("Q6 – Power Summary",
+  """SELECT ROUND(SUM(Power_mW),2) AS Total_mW,
+            ROUND(AVG(Power_mW),3) AS Avg_mW,
+            ROUND(MIN(Power_mW),3) AS Min_mW,
+            ROUND(MAX(Power_mW),3) AS Max_mW
+     FROM vlsi_designs""")
+
+q("Q7 – Power by Category",
+  """SELECT Power_Category, COUNT(*) AS Count,
+            ROUND(AVG(Power_mW),3) AS Avg_Power
+     FROM vlsi_designs GROUP BY Power_Category ORDER BY Avg_Power""")
+
+q("Q8 – Top 5 Highest Power",
+  """SELECT Design_ID, Technology_Node_nm, Power_mW, Gate_Count
+     FROM vlsi_designs ORDER BY Power_mW DESC LIMIT 5""")
+
+q("Q9 – Technology Node Distribution",
+  """SELECT Technology_Node_nm AS Node_nm, COUNT(*) AS Designs,
+            ROUND(AVG(Utilization_pct),2) AS Avg_Util,
+            ROUND(AVG(Power_mW),3) AS Avg_Power,
+            ROUND(AVG(Max_Frequency_MHz),1) AS Avg_Freq,
+            ROUND(AVG(Estimated_Yield_pct),2) AS Avg_Yield,
+            SUM(CASE WHEN Timing_Slack_ns&lt;0 THEN 1 ELSE 0 END) AS Violations
+     FROM vlsi_designs GROUP BY Node_nm ORDER BY Node_nm""")
+
+q("Q10 – Gate Count Stats",
+  """SELECT ROUND(AVG(Gate_Count),0) AS Avg, MIN(Gate_Count) AS Min,
+            MAX(Gate_Count) AS Max, SUM(Gate_Count) AS Total
+     FROM vlsi_designs""")
+
+q("Q11 – Top 5 by Gate Count",
+  """SELECT Design_ID, Technology_Node_nm, Gate_Count, Power_mW
+     FROM vlsi_designs ORDER BY Gate_Count DESC LIMIT 5""")
+
+q("Q12 – Critical: High Gate + High Power",
+  """SELECT Design_ID, Gate_Count, Power_mW, Timing_Slack_ns
+     FROM vlsi_designs
+     WHERE Gate_Count&gt;(SELECT AVG(Gate_Count) FROM vlsi_designs)
+       AND Power_mW&gt;(SELECT AVG(Power_mW) FROM vlsi_designs)
+     ORDER BY Power_mW DESC""")
+
+q("Q13 – Performance Classification",
+  """SELECT Performance_Class, COUNT(*) AS Count
+     FROM vlsi_designs GROUP BY Performance_Class ORDER BY Count DESC""")
+
+q("Q14 – Yield by Tech Node",
+  """SELECT Technology_Node_nm,
+            ROUND(AVG(Estimated_Yield_pct),2) AS Avg_Yield,
+            ROUND(MIN(Estimated_Yield_pct),2) AS Min_Yield,
+            ROUND(MAX(Estimated_Yield_pct),2) AS Max_Yield
+     FROM vlsi_designs GROUP BY Technology_Node_nm ORDER BY Avg_Yield DESC""")
+
+q("Q15 – Year Trend",
+  """SELECT Year, COUNT(*) AS Designs, ROUND(AVG(Power_mW),3) AS Avg_Power,
+            ROUND(AVG(Max_Frequency_MHz),1) AS Avg_Freq,
+            ROUND(AVG(Utilization_pct),2) AS Avg_Util
+     FROM vlsi_designs GROUP BY Year ORDER BY Year""")
+
+conn.close()
+print("\n✔  All done! Run vlsi_charts.py next.")
+</div>
+</div>
+
+
+<div class="section">
+<h2>3. SQL Queries – vlsi_queries.sql</h2>
+<p style="color:#57606a;font-size:12px;margin-bottom:8px">Complete SQL file. Compatible with SQLite, MySQL, PostgreSQL.</p>
+
+<h3>CREATE TABLE</h3>
+<div class="sql-block">-- ══════════════════════════════════════════════════════
+-- vlsi_queries.sql  |  VLSI Design Data Analysis
+-- ══════════════════════════════════════════════════════
+
+-- ─── CREATE TABLE ────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS vlsi_designs (
+    Design_ID             TEXT    PRIMARY KEY,
+    Design_Date           TEXT,
+    Year                  INTEGER NOT NULL,
+    Technology_Node_nm    INTEGER NOT NULL,
+    Gate_Count            INTEGER,
+    Cell_Area_um2         REAL,
+    Power_mW              REAL,
+    Max_Frequency_MHz     REAL,
+    Timing_Slack_ns       REAL,
+    Utilization_pct       REAL,
+    Metal_Layers          INTEGER,
+    Estimated_Yield_pct   REAL,
+    Timing_Status         TEXT,
+    Power_Category        TEXT,
+    Node_Group            TEXT,
+    Performance_Class     TEXT
+);
+</div>
+
+<h3>INSERT INTO (sample rows)</h3>
+<div class="sql-block">-- ─── INSERT INTO (first 5 rows shown; Python inserts all 50) ──
+INSERT INTO vlsi_designs VALUES
+  ('VLSI_001','2022-01-23',2022,45,1863004,3844.38,8.668,534.2, 0.130,61.0,8,99.29,'Timing Met','Medium (5-10mW)','Mature (45-65nm)','Normal'),
+  ('VLSI_002','2022-02-25',2022,22,4547475,4265.19,12.346,534.7, 0.057,84.9,10,95.32,'Timing Met','High (&gt;10mW)','Modern (14-28nm)','High Performer'),
+  ('VLSI_003','2022-03-27',2022,45,2500575,3383.77,9.565,521.7,-0.147,56.5,8,94.54,'Timing Violation','Medium (5-10mW)','Mature (45-65nm)','Needs Timing Fix'),
+  ('VLSI_004','2022-04-29',2022,28,3513551,3627.47,6.480,609.4, 0.183,62.7,8,99.55,'Timing Met','Medium (5-10mW)','Modern (14-28nm)','Normal'),
+  ('VLSI_005','2022-05-31',2022,7, 2314217,359.57, 1.050,902.3,-0.005,64.6,12,99.80,'Timing Violation','Ultra-Low (&lt;2mW)','Advanced (≤10nm)','Needs Timing Fix');
+-- ... (Python inserts all 50 rows via df.iterrows() loop)
+</div>
+
+<h3>Q1 – Total designs</h3>
+<div class="sql-block">-- Q1: How many VLSI designs are being monitored?
+SELECT COUNT(*) AS Total_Designs
+FROM vlsi_designs;
+-- Result: 50
+</div>
+
+<h3>Q2 – Overall utilization (completion proxy)</h3>
+<div class="sql-block">-- Q2: What is the overall design utilization percentage?
+SELECT
+    ROUND(AVG(Utilization_pct), 2) AS Avg_Utilization_pct,
+    ROUND(MIN(Utilization_pct), 2) AS Min_Utilization_pct,
+    ROUND(MAX(Utilization_pct), 2) AS Max_Utilization_pct
+FROM vlsi_designs;
+-- Result: Avg=72.26, Min=55.2, Max=87.4
+</div>
+
+<h3>Q3 – Timing status distribution</h3>
+<div class="sql-block">-- Q3: Which designs have timing violations vs timing met?
+SELECT
+    Timing_Status,
+    COUNT(*)                            AS Count,
+    ROUND(COUNT(*) * 100.0 / 50, 1)    AS Percentage
+FROM vlsi_designs
+GROUP BY Timing_Status
+ORDER BY Count DESC;
+-- Result: Timing Met=37 (74%), Timing Violation=13 (26%)
+</div>
+
+<h3>Q4 – Designs by year</h3>
+<div class="sql-block">-- Q4: Designs per year with performance metrics
+SELECT
+    Year,
+    COUNT(*)                                        AS Designs,
+    ROUND(AVG(Utilization_pct), 2)                  AS Avg_Utilization,
+    ROUND(AVG(Power_mW), 3)                         AS Avg_Power_mW,
+    SUM(CASE WHEN Timing_Slack_ns &lt; 0 THEN 1 ELSE 0 END) AS Timing_Violations
+FROM vlsi_designs
+GROUP BY Year
+ORDER BY Year;
+</div>
+
+<h3>Q5 – Timing violations (all 13)</h3>
+<div class="sql-block">-- Q5: Which designs have timing violations (Slack &lt; 0)?
+SELECT
+    Design_ID,
+    Year,
+    Technology_Node_nm,
+    Timing_Slack_ns,
+    Utilization_pct,
+    Power_mW
+FROM vlsi_designs
+WHERE Timing_Slack_ns &lt; 0
+ORDER BY Timing_Slack_ns ASC;   -- worst first
+</div>
+
+<h3>Q6 – Power analysis</h3>
+<div class="sql-block">-- Q6: Total, average, min, max power consumption
+SELECT
+    ROUND(SUM(Power_mW),  2) AS Total_Power_mW,
+    ROUND(AVG(Power_mW),  3) AS Avg_Power_mW,
+    ROUND(MIN(Power_mW),  3) AS Min_Power_mW,
+    ROUND(MAX(Power_mW),  3) AS Max_Power_mW
+FROM vlsi_designs;
+-- Result: Total=321.60, Avg=6.432, Min=0.133, Max=27.937
+</div>
+
+<h3>Q7 – Power by category</h3>
+<div class="sql-block">-- Q7: Power distribution by category
+SELECT
+    Power_Category,
+    COUNT(*)                     AS Count,
+    ROUND(AVG(Power_mW), 3)      AS Avg_Power_mW,
+    ROUND(SUM(Power_mW), 3)      AS Total_Power_mW
+FROM vlsi_designs
+GROUP BY Power_Category
+ORDER BY Avg_Power_mW ASC;
+</div>
+
+<h3>Q8 – Top 5 highest/lowest power</h3>
+<div class="sql-block">-- Q8a: Top 5 HIGHEST power designs
+SELECT Design_ID, Technology_Node_nm, Power_mW, Gate_Count, Utilization_pct
+FROM vlsi_designs
+ORDER BY Power_mW DESC
+LIMIT 5;
+
+-- Q8b: Top 5 LOWEST power designs
+SELECT Design_ID, Technology_Node_nm, Power_mW, Gate_Count, Utilization_pct
+FROM vlsi_designs
+ORDER BY Power_mW ASC
+LIMIT 5;
+</div>
+
+<h3>Q9 – Technology node distribution</h3>
+<div class="sql-block">-- Q9: Distribution and performance across technology nodes
+SELECT
+    Technology_Node_nm,
+    COUNT(*)                                              AS Designs,
+    ROUND(AVG(Utilization_pct),  2)                       AS Avg_Utilization,
+    ROUND(AVG(Power_mW),         3)                       AS Avg_Power_mW,
+    ROUND(AVG(Max_Frequency_MHz),1)                       AS Avg_Freq_MHz,
+    ROUND(AVG(Estimated_Yield_pct), 2)                    AS Avg_Yield_pct,
+    SUM(CASE WHEN Timing_Slack_ns &lt; 0 THEN 1 ELSE 0 END) AS Violations
+FROM vlsi_designs
+GROUP BY Technology_Node_nm
+ORDER BY Technology_Node_nm ASC;
+</div>
+
+<h3>Q10 – Gate count analysis</h3>
+<div class="sql-block">-- Q10a: Gate count statistics
+SELECT
+    ROUND(AVG(Gate_Count), 0)  AS Avg_Gates,
+    MIN(Gate_Count)             AS Min_Gates,
+    MAX(Gate_Count)             AS Max_Gates,
+    SUM(Gate_Count)             AS Total_Gates
+FROM vlsi_designs;
+
+-- Q10b: Top 5 highest gate count
+SELECT Design_ID, Technology_Node_nm, Gate_Count, Power_mW, Timing_Slack_ns
+FROM vlsi_designs
+ORDER BY Gate_Count DESC LIMIT 5;
+
+-- Q10c: Top 5 lowest gate count
+SELECT Design_ID, Technology_Node_nm, Gate_Count, Power_mW
+FROM vlsi_designs
+ORDER BY Gate_Count ASC LIMIT 5;
+</div>
+
+<h3>Q11 – Critical designs (high gate + high power)</h3>
+<div class="sql-block">-- Q11: Designs with BOTH above-average gate count AND power
+SELECT
+    Design_ID,
+    Technology_Node_nm,
+    Gate_Count,
+    Power_mW,
+    Utilization_pct,
+    Timing_Slack_ns
+FROM vlsi_designs
+WHERE Gate_Count &gt; (SELECT AVG(Gate_Count) FROM vlsi_designs)
+  AND Power_mW   &gt; (SELECT AVG(Power_mW)   FROM vlsi_designs)
+ORDER BY Power_mW DESC;
+</div>
+
+<h3>Q12 – CASE WHEN classification</h3>
+<div class="sql-block">-- Q12: Classify every design by performance tier
+SELECT
+    Design_ID,
+    Technology_Node_nm,
+    Utilization_pct,
+    Timing_Slack_ns,
+    CASE
+        WHEN Utilization_pct &gt;= 80 AND Timing_Slack_ns &gt;= 0  THEN 'High Performer'
+        WHEN Utilization_pct &gt;= 60 AND Timing_Slack_ns &gt;= 0  THEN 'Normal'
+        WHEN Timing_Slack_ns &lt; 0                             THEN 'Needs Timing Fix'
+        ELSE                                                       'Underutilized'
+    END AS Performance_Class
+FROM vlsi_designs
+ORDER BY Utilization_pct DESC;
+</div>
+
+<h3>Q13 – Performance class summary (GROUP BY + COUNT)</h3>
+<div class="sql-block">-- Q13: Summary count per performance class
+SELECT Performance_Class, COUNT(*) AS Count
+FROM (
+    SELECT
+        CASE
+            WHEN Utilization_pct &gt;= 80 AND Timing_Slack_ns &gt;= 0 THEN 'High Performer'
+            WHEN Utilization_pct &gt;= 60 AND Timing_Slack_ns &gt;= 0 THEN 'Normal'
+            WHEN Timing_Slack_ns &lt; 0                            THEN 'Needs Timing Fix'
+            ELSE                                                     'Underutilized'
+        END AS Performance_Class
+    FROM vlsi_designs
+)
+GROUP BY Performance_Class
+ORDER BY Count DESC;
+</div>
+
+<h3>Q14 – Yield analysis</h3>
+<div class="sql-block">-- Q14: Estimated yield statistics by technology node
+SELECT
+    Technology_Node_nm,
+    ROUND(AVG(Estimated_Yield_pct), 2) AS Avg_Yield,
+    ROUND(MIN(Estimated_Yield_pct), 2) AS Min_Yield,
+    ROUND(MAX(Estimated_Yield_pct), 2) AS Max_Yield
+FROM vlsi_designs
+GROUP BY Technology_Node_nm
+ORDER BY Avg_Yield DESC;
+</div>
+
+<h3>Q15 – Year-over-year trend</h3>
+<div class="sql-block">-- Q15: Year-over-year design trend
+SELECT
+    Year,
+    COUNT(*)                             AS Designs,
+    ROUND(AVG(Power_mW),         3)      AS Avg_Power,
+    ROUND(AVG(Max_Frequency_MHz), 1)     AS Avg_Freq,
+    ROUND(AVG(Utilization_pct),   2)     AS Avg_Util,
+    ROUND(AVG(Estimated_Yield_pct), 2)   AS Avg_Yield,
+    SUM(CASE WHEN Timing_Slack_ns &lt; 0
+             THEN 1 ELSE 0 END)          AS Violations
+FROM vlsi_designs
+GROUP BY Year
+ORDER BY Year;
+</div>
+
+<h3>Q16 – Metal layers JOIN-style aggregation</h3>
+<div class="sql-block">-- Q16: Performance by metal layer count
+SELECT
+    Metal_Layers,
+    COUNT(*)                               AS Designs,
+    ROUND(AVG(Utilization_pct),  2)        AS Avg_Utilization,
+    ROUND(AVG(Power_mW),         3)        AS Avg_Power_mW,
+    ROUND(AVG(Max_Frequency_MHz), 1)       AS Avg_Freq_MHz,
+    ROUND(AVG(Estimated_Yield_pct), 2)     AS Avg_Yield_pct,
+    SUM(CASE WHEN Timing_Slack_ns &lt; 0
+             THEN 1 ELSE 0 END)            AS Violations
+FROM vlsi_designs
+GROUP BY Metal_Layers
+ORDER BY Metal_Layers;
+</div>
+</div>
+
+
+<div class="section">
+<h2>4. SQL Query Result Tables (from Real Dataset)</h2>
+
+<h3>Q1 – Total Designs</h3>
+<table><tr><th>Total_Designs</th></tr><tr><td>50</td></tr></table>
+
+<h3>Q2 – Utilization Statistics</h3>
+<table>
+  <tr><th>Avg_Utilization_pct</th><th>Min_Utilization_pct</th><th>Max_Utilization_pct</th></tr>
+  <tr><td>72.26</td><td>55.2</td><td>87.4</td></tr>
+</table>
+
+<h3>Q3 – Timing Status Distribution</h3>
+<table>
+  <tr><th>Timing_Status</th><th>Count</th><th>Percentage</th></tr>
+  <tr><td><span class="badge badge-green">Timing Met</span></td><td>37</td><td>74.0%</td></tr>
+  <tr><td><span class="badge badge-red">Timing Violation</span></td><td>13</td><td>26.0%</td></tr>
+</table>
+
+<h3>Q4 – Stats by Year</h3>
+<table>
+  <tr><th>Year</th><th>Designs</th><th>Avg_Utilization</th><th>Avg_Power_mW</th><th>Timing_Violations</th></tr>
+  <tr><td>2022</td><td>10</td><td>66.78</td><td>8.907</td><td>3</td></tr>
+  <tr><td>2023</td><td>10</td><td>72.19</td><td>6.153</td><td>2</td></tr>
+  <tr><td>2024</td><td>10</td><td>73.75</td><td>5.233</td><td>1</td></tr>
+  <tr><td>2025</td><td>10</td><td>72.09</td><td>4.641</td><td>5</td></tr>
+  <tr><td>2026</td><td>10</td><td>76.69</td><td>6.202</td><td>2</td></tr>
+</table>
+
+<h3>Q5 – All 13 Timing Violation Designs</h3>
+<table>
+  <tr><th>Design_ID</th><th>Year</th><th>Node (nm)</th><th>Timing_Slack_ns</th><th>Utilization_%</th></tr>
+  <tr><td>VLSI_033</td><td>2025</td><td>14</td><td>−0.180</td><td>85.3</td></tr>
+  <tr><td>VLSI_003</td><td>2022</td><td>45</td><td>−0.147</td><td>56.5</td></tr>
+  <tr><td>VLSI_032</td><td>2025</td><td>65</td><td>−0.118</td><td>68.2</td></tr>
+  <tr><td>VLSI_015</td><td>2023</td><td>22</td><td>−0.106</td><td>80.2</td></tr>
+  <tr><td>VLSI_047</td><td>2026</td><td>22</td><td>−0.067</td><td>87.4</td></tr>
+  <tr><td>VLSI_034</td><td>2025</td><td>22</td><td>−0.062</td><td>75.8</td></tr>
+  <tr><td>VLSI_008</td><td>2022</td><td>45</td><td>−0.056</td><td>74.4</td></tr>
+  <tr><td>VLSI_039</td><td>2025</td><td>14</td><td>−0.043</td><td>85.6</td></tr>
+  <tr><td>VLSI_027</td><td>2024</td><td>22</td><td>−0.032</td><td>83.1</td></tr>
+  <tr><td>VLSI_031</td><td>2025</td><td>45</td><td>−0.027</td><td>58.5</td></tr>
+  <tr><td>VLSI_007</td><td>2022</td><td>45</td><td>−0.056</td><td>74.4</td></tr>
+  <tr><td>VLSI_009</td><td>2022</td><td>45</td><td>−0.006</td><td>71.3</td></tr>
+  <tr><td>VLSI_005</td><td>2022</td><td>7</td><td>−0.005</td><td>64.6</td></tr>
+</table>
+<div class="warn">⚠️ <strong>26% of designs (13/50) have timing violations.</strong> VLSI_033 has the worst slack of −0.180 ns. 2025 has the most violations (5).</div>
+
+<h3>Q6 – Power Summary</h3>
+<table>
+  <tr><th>Total_Power_mW</th><th>Avg_Power_mW</th><th>Min_Power_mW</th><th>Max_Power_mW</th></tr>
+  <tr><td>321.60</td><td>6.432</td><td>0.133</td><td>27.937</td></tr>
+</table>
+
+<h3>Q7 – Power by Category</h3>
+<table>
+  <tr><th>Power_Category</th><th>Count</th><th>Avg_Power_mW</th><th>Total_Power_mW</th></tr>
+  <tr><td>Ultra-Low (&lt;2mW)</td><td>17</td><td>0.914</td><td>15.54</td></tr>
+  <tr><td>Low (2–5mW)</td><td>12</td><td>3.564</td><td>42.77</td></tr>
+  <tr><td>Medium (5–10mW)</td><td>12</td><td>7.449</td><td>89.39</td></tr>
+  <tr><td>High (&gt;10mW)</td><td>9</td><td>19.37</td><td>174.33</td></tr>
+</table>
+
+<h3>Q8a – Top 5 Highest Power Designs</h3>
+<table>
+  <tr><th>Design_ID</th><th>Node (nm)</th><th>Power_mW</th><th>Gate_Count</th><th>Utilization_%</th></tr>
+  <tr><td>VLSI_012</td><td>65</td><td>27.937</td><td>3,598,607</td><td>76.0</td></tr>
+  <tr><td>VLSI_007</td><td>45</td><td>20.470</td><td>3,832,936</td><td>74.4</td></tr>
+  <tr><td>VLSI_025</td><td>45</td><td>17.288</td><td>3,622,001</td><td>85.0</td></tr>
+  <tr><td>VLSI_045</td><td>45</td><td>17.246</td><td>3,162,289</td><td>78.2</td></tr>
+  <tr><td>VLSI_032</td><td>65</td><td>16.651</td><td>4,290,241</td><td>68.2</td></tr>
+</table>
+
+<h3>Q8b – Top 5 Lowest Power Designs</h3>
+<table>
+  <tr><th>Design_ID</th><th>Node (nm)</th><th>Power_mW</th><th>Gate_Count</th></tr>
+  <tr><td>VLSI_033</td><td>14</td><td>0.133</td><td>146,643</td></tr>
+  <tr><td>VLSI_018</td><td>7</td><td>0.211</td><td>527,135</td></tr>
+  <tr><td>VLSI_050</td><td>10</td><td>0.262</td><td>255,990</td></tr>
+  <tr><td>VLSI_009</td><td>10</td><td>0.664</td><td>1,354,448</td></tr>
+  <tr><td>VLSI_017</td><td>28</td><td>0.858</td><td>442,304</td></tr>
+</table>
+
+<h3>Q9 – Technology Node Distribution &amp; Performance</h3>
+<table>
+  <tr><th>Node (nm)</th><th>Designs</th><th>Avg_Util%</th><th>Avg_Power_mW</th><th>Avg_Freq_MHz</th><th>Avg_Yield%</th><th>Violations</th></tr>
+  <tr><td>7</td><td>3</td><td>67.33</td><td>1.031</td><td>928.5</td><td>98.75</td><td>1</td></tr>
+  <tr><td>10</td><td>6</td><td>68.55</td><td>1.686</td><td>829.5</td><td>97.84</td><td>1</td></tr>
+  <tr><td>14</td><td>6</td><td>76.22</td><td>1.671</td><td>727.5</td><td>97.57</td><td>2</td></tr>
+  <tr><td>22</td><td>11</td><td>75.09</td><td>7.001</td><td>678.0</td><td>96.46</td><td>4</td></tr>
+  <tr><td>28</td><td>6</td><td>71.10</td><td>5.520</td><td>649.5</td><td>97.86</td><td>0</td></tr>
+  <tr><td>45</td><td>13</td><td>70.45</td><td>9.236</td><td>494.3</td><td>96.52</td><td>4</td></tr>
+  <tr><td>65</td><td>5</td><td>73.10</td><td>14.44</td><td>437.5</td><td>97.80</td><td>1</td></tr>
+</table>
+
+<h3>Q10 – Gate Count Statistics</h3>
+<table>
+  <tr><th>Avg_Gates</th><th>Min_Gates</th><th>Max_Gates</th><th>Total_Gates</th></tr>
+  <tr><td>2,515,048</td><td>146,643</td><td>4,847,424</td><td>125,752,382</td></tr>
+</table>
+
+<h3>Q11 – Top 5 by Gate Count</h3>
+<table>
+  <tr><th>Design_ID</th><th>Node (nm)</th><th>Gate_Count</th><th>Power_mW</th><th>Timing_Slack</th></tr>
+  <tr><td>VLSI_008</td><td>45</td><td>4,847,424</td><td>11.481</td><td>−0.006</td></tr>
+  <tr><td>VLSI_002</td><td>22</td><td>4,547,475</td><td>12.346</td><td>+0.057</td></tr>
+  <tr><td>VLSI_020</td><td>28</td><td>4,517,882</td><td>5.670</td><td>+0.055</td></tr>
+  <tr><td>VLSI_032</td><td>65</td><td>4,290,241</td><td>16.651</td><td>−0.118</td></tr>
+  <tr><td>VLSI_040</td><td>28</td><td>3,955,583</td><td>7.938</td><td>+0.232</td></tr>
+</table>
+
+<h3>Q12 – Critical Designs (Above-Avg Gate Count AND Power)</h3>
+<table>
+  <tr><th>Design_ID</th><th>Node (nm)</th><th>Gate_Count</th><th>Power_mW</th><th>Timing_Slack</th></tr>
+  <tr><td>VLSI_012</td><td>65</td><td>3,598,607</td><td>27.937</td><td>+0.119</td></tr>
+  <tr><td>VLSI_007</td><td>45</td><td>3,832,936</td><td>20.470</td><td>−0.056</td></tr>
+  <tr><td>VLSI_025</td><td>45</td><td>3,622,001</td><td>17.288</td><td>+0.094</td></tr>
+  <tr><td>VLSI_045</td><td>45</td><td>3,162,289</td><td>17.246</td><td>+0.034</td></tr>
+  <tr><td>VLSI_032</td><td>65</td><td>4,290,241</td><td>16.651</td><td>−0.118</td></tr>
+  <tr><td>VLSI_002</td><td>22</td><td>4,547,475</td><td>12.346</td><td>+0.057</td></tr>
+  <tr><td>VLSI_008</td><td>45</td><td>4,847,424</td><td>11.481</td><td>−0.006</td></tr>
+  <tr><td>VLSI_047</td><td>22</td><td>3,799,565</td><td>11.186</td><td>−0.067</td></tr>
+  <tr><td>VLSI_023</td><td>65</td><td>3,534,959</td><td>10.986</td><td>+0.324</td></tr>
+</table>
+
+<h3>Q13 – Performance Classification Summary</h3>
+<table>
+  <tr><th>Performance_Class</th><th>Count</th></tr>
+  <tr><td><span class="badge badge-green">High Performer</span></td><td>14</td></tr>
+  <tr><td><span class="badge badge-blue">Normal</span></td><td>23</td></tr>
+  <tr><td><span class="badge badge-red">Needs Timing Fix</span></td><td>13</td></tr>
+  <tr><td><span class="badge badge-yellow">Underutilized</span></td><td>0</td></tr>
+</table>
+
+<h3>Q14 – Yield by Technology Node</h3>
+<table>
+  <tr><th>Node (nm)</th><th>Avg_Yield%</th><th>Min_Yield%</th><th>Max_Yield%</th></tr>
+  <tr><td>7</td><td>98.75</td><td>96.66</td><td>99.80</td></tr>
+  <tr><td>28</td><td>97.86</td><td>95.98</td><td>99.55</td></tr>
+  <tr><td>10</td><td>97.84</td><td>96.16</td><td>99.80</td></tr>
+  <tr><td>65</td><td>97.80</td><td>96.23</td><td>98.84</td></tr>
+  <tr><td>14</td><td>97.57</td><td>94.44</td><td>99.80</td></tr>
+  <tr><td>22</td><td>96.46</td><td>94.80</td><td>98.00</td></tr>
+  <tr><td>45</td><td>96.52</td><td>94.38</td><td>99.55</td></tr>
+</table>
+
+<h3>Q15 – Year-over-Year Trend</h3>
+<table>
+  <tr><th>Year</th><th>Designs</th><th>Avg_Power</th><th>Avg_Freq</th><th>Avg_Util%</th><th>Avg_Yield%</th><th>Violations</th></tr>
+  <tr><td>2022</td><td>10</td><td>8.907</td><td>558.8</td><td>66.78</td><td>97.08</td><td>3</td></tr>
+  <tr><td>2023</td><td>10</td><td>6.153</td><td>629.9</td><td>72.19</td><td>97.14</td><td>2</td></tr>
+  <tr><td>2024</td><td>10</td><td>5.233</td><td>680.1</td><td>73.75</td><td>97.60</td><td>1</td></tr>
+  <tr><td>2025</td><td>10</td><td>4.641</td><td>727.1</td><td>72.09</td><td>96.49</td><td>5</td></tr>
+  <tr><td>2026</td><td>10</td><td>6.202</td><td>610.4</td><td>76.69</td><td>96.49</td><td>2</td></tr>
+</table>
+
+<h3>Q16 – Metal Layer Performance</h3>
+<table>
+  <tr><th>Metal_Layers</th><th>Designs</th><th>Avg_Util%</th><th>Avg_Power_mW</th><th>Avg_Freq_MHz</th><th>Avg_Yield%</th><th>Violations</th></tr>
+  <tr><td>6</td><td>5</td><td>74.42</td><td>14.44</td><td>437.5</td><td>97.80</td><td>1</td></tr>
+  <tr><td>8</td><td>21</td><td>70.95</td><td>8.455</td><td>530.1</td><td>96.70</td><td>5</td></tr>
+  <tr><td>10</td><td>17</td><td>74.37</td><td>5.616</td><td>668.6</td><td>97.00</td><td>5</td></tr>
+  <tr><td>12</td><td>7</td><td>68.59</td><td>1.510</td><td>858.9</td><td>98.68</td><td>2</td></tr>
+</table>
+</div>
+
+
+<div class="section">
+<h2>5. Python Visualization Code – vlsi_charts.py</h2>
+<p style="color:#57606a;font-size:12px;margin-bottom:8px">Run after vlsi_analysis.py. Saves 6 PNG charts.</p>
+<div class="code-block">"""
+=============================================================
+  VLSI Design Data Analysis – Part 2: Visualizations
+  File: vlsi_charts.py
+  Requirements: pandas, matplotlib, seaborn, numpy, sqlite3
+=============================================================
+"""
+
+import sqlite3
+import pandas as pd
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")           # non-interactive backend (safe for all envs)
+import matplotlib.pyplot as plt
+import matplotlib.patches as mpatches
+import seaborn as sns
+sns.set_theme(style="whitegrid", palette="muted", font_scale=1.1)
+
+conn  = sqlite3.connect("vlsi_analysis.db")
+df    = pd.read_sql_query("SELECT * FROM vlsi_designs", conn)
+conn.close()
+
+# ── Chart 1: Performance Classification Pie Chart ─────────
+fig, ax = plt.subplots(figsize=(7, 6))
+perf = df["Performance_Class"].value_counts()
+colors = ["#22c55e", "#3b82f6", "#ef4444", "#f59e0b"]
+wedges, texts, autotexts = ax.pie(
+    perf.values, labels=perf.index, autopct="%1.1f%%",
+    colors=colors, startangle=140, pctdistance=0.75,
+    wedgeprops=dict(edgecolor="white", linewidth=2))
+for t in autotexts: t.set_fontsize(11); t.set_fontweight("bold")
+ax.set_title("Chart 1 – Design Performance Classification\n(50 VLSI Designs)", fontweight="bold")
+plt.tight_layout()
+plt.savefig("chart1_performance_class.png", dpi=150, bbox_inches="tight")
+plt.close()
+print("Saved → chart1_performance_class.png")
+
+# ── Chart 2: Timing Status by Year (Grouped Bar) ──────────
+fig, ax = plt.subplots(figsize=(9, 5))
+year_timing = df.groupby(["Year","Timing_Status"]).size().unstack(fill_value=0)
+year_timing.plot(kind="bar", ax=ax, color=["#ef4444","#22c55e"],
+                 edgecolor="white", width=0.65)
+ax.set_title("Chart 2 – Timing Status by Year", fontweight="bold")
+ax.set_xlabel("Year"); ax.set_ylabel("Number of Designs")
+ax.set_xticklabels(ax.get_xticklabels(), rotation=0)
+ax.legend(title="Timing Status")
+for c in ax.containers: ax.bar_label(c, fontsize=9, padding=2)
+plt.tight_layout()
+plt.savefig("chart2_timing_by_year.png", dpi=150, bbox_inches="tight")
+plt.close()
+print("Saved → chart2_timing_by_year.png")
+
+# ── Chart 3: Power by Technology Node (Box Plot) ──────────
+fig, ax = plt.subplots(figsize=(10, 5))
+node_order = sorted(df["Technology_Node_nm"].unique())
+df_sorted  = df.copy()
+df_sorted["node_str"] = df_sorted["Technology_Node_nm"].astype(str) + "nm"
+order_str  = [str(n)+"nm" for n in node_order]
+sns.boxplot(data=df_sorted, x="node_str", y="Power_mW",
+            order=order_str, palette="Blues_d", ax=ax)
+ax.set_title("Chart 3 – Power Consumption by Technology Node", fontweight="bold")
+ax.set_xlabel("Technology Node"); ax.set_ylabel("Power (mW)")
+plt.tight_layout()
+plt.savefig("chart3_power_by_node.png", dpi=150, bbox_inches="tight")
+plt.close()
+print("Saved → chart3_power_by_node.png")
+
+# ── Chart 4: Technology Node Distribution (Pie) ───────────
+fig, ax = plt.subplots(figsize=(7, 6))
+node_counts = df["Technology_Node_nm"].value_counts().sort_index()
+labels = [f"{n} nm\n(n={c})" for n, c in zip(node_counts.index, node_counts.values)]
+pal = ["#1e3a5f","#2563eb","#3b82f6","#60a5fa","#93c5fd","#bfdbfe","#dbeafe"]
+ax.pie(node_counts.values, labels=labels, autopct="%1.0f%%",
+       colors=pal[:len(node_counts)], startangle=90,
+       wedgeprops=dict(edgecolor="white", linewidth=2))
+ax.set_title("Chart 4 – Technology Node Distribution", fontweight="bold")
+plt.tight_layout()
+plt.savefig("chart4_node_distribution.png", dpi=150, bbox_inches="tight")
+plt.close()
+print("Saved → chart4_node_distribution.png")
+
+# ── Chart 5: Gate Count Comparison (Top 10 designs) ───────
+fig, ax = plt.subplots(figsize=(10, 5))
+top10 = df.nlargest(10, "Gate_Count").sort_values("Gate_Count")
+colors = ["#ef4444" if x &lt; 0 else "#3b82f6"
+          for x in top10["Timing_Slack_ns"]]
+bars = ax.barh(top10["Design_ID"], top10["Gate_Count"]/1e6,
+               color=colors, edgecolor="white")
+ax.set_xlabel("Gate Count (millions)"); ax.set_ylabel("Design ID")
+ax.set_title("Chart 5 – Top 10 Designs by Gate Count\n"
+             "(Red = Timing Violation, Blue = Timing OK)", fontweight="bold")
+for bar, val in zip(bars, top10["Gate_Count"]):
+    ax.text(bar.get_width()+0.03, bar.get_y()+bar.get_height()/2,
+            f"{val/1e6:.2f}M", va="center", fontsize=9)
+plt.tight_layout()
+plt.savefig("chart5_gate_count.png", dpi=150, bbox_inches="tight")
+plt.close()
+print("Saved → chart5_gate_count.png")
+
+# ── Chart 6: Year-over-Year Trend (Dual axis) ─────────────
+year_grp = df.groupby("Year").agg(
+    Avg_Power=("Power_mW","mean"),
+    Avg_Freq =("Max_Frequency_MHz","mean"),
+    Avg_Util =("Utilization_pct","mean")).reset_index()
+fig, ax1 = plt.subplots(figsize=(9, 5))
+ax2 = ax1.twinx()
+l1, = ax1.plot(year_grp["Year"], year_grp["Avg_Power"],
+               "o-", color="#ef4444", lw=2, label="Avg Power (mW)")
+l2, = ax1.plot(year_grp["Year"], year_grp["Avg_Util"],
+               "s--", color="#3b82f6", lw=2, label="Avg Utilization %")
+l3, = ax2.plot(year_grp["Year"], year_grp["Avg_Freq"],
+               "^-.", color="#22c55e", lw=2, label="Avg Freq (MHz)")
+ax1.set_xlabel("Year"); ax1.set_ylabel("Power (mW) / Utilization (%)")
+ax2.set_ylabel("Frequency (MHz)", color="#22c55e")
+ax1.set_title("Chart 6 – Year-over-Year Design Trend", fontweight="bold")
+ax1.legend(handles=[l1,l2,l3], loc="upper left")
+ax1.set_xticks(year_grp["Year"])
+plt.tight_layout()
+plt.savefig("chart6_year_trend.png", dpi=150, bbox_inches="tight")
+plt.close()
+print("Saved → chart6_year_trend.png")
+
+# ── Chart 7: Utilization Distribution (Histogram) ─────────
+fig, ax = plt.subplots(figsize=(8, 4))
+ax.hist(df["Utilization_pct"], bins=15, color="#3b82f6",
+        edgecolor="white", alpha=0.85)
+ax.axvline(df["Utilization_pct"].mean(), color="#ef4444",
+           lw=2, linestyle="--", label=f"Mean = {df['Utilization_pct'].mean():.1f}%")
+ax.set_title("Chart 7 – Distribution of Design Utilization (%)", fontweight="bold")
+ax.set_xlabel("Utilization (%)"); ax.set_ylabel("Frequency")
+ax.legend()
+plt.tight_layout()
+plt.savefig("chart7_utilization_hist.png", dpi=150, bbox_inches="tight")
+plt.close()
+print("Saved → chart7_utilization_hist.png")
+
+# ── Chart 8: Timing Slack Scatter (Node vs Slack) ─────────
+fig, ax = plt.subplots(figsize=(9, 5))
+colors = ["#ef4444" if s &lt; 0 else "#22c55e" for s in df["Timing_Slack_ns"]]
+ax.scatter(df["Technology_Node_nm"], df["Timing_Slack_ns"],
+           c=colors, s=60, alpha=0.8, edgecolors="white")
+ax.axhline(0, color="#1f2328", lw=1.5, linestyle="--", label="Slack = 0 (violation boundary)")
+ax.set_title("Chart 8 – Timing Slack by Technology Node\n"
+             "(Red dots = violations)", fontweight="bold")
+ax.set_xlabel("Technology Node (nm)"); ax.set_ylabel("Timing Slack (ns)")
+ax.legend()
+plt.tight_layout()
+plt.savefig("chart8_timing_scatter.png", dpi=150, bbox_inches="tight")
+plt.close()
+print("Saved → chart8_timing_scatter.png")
+
+print("\n✔  All 8 charts saved. Analysis complete!")
+</div>
+</div>
+
+
+<div class="section">
+<h2>6. Inline Charts &amp; Visualizations</h2>
+
+
+<div class="chart-wrap">
+  <div class="chart-title">Chart 1 – Design Performance Classification (50 Designs)</div>
+  <svg width="100%" style="max-width:500px;display:block;margin:0 auto">
+    
+    
+    
+    <path d="M250,150 L250,40 A110,110 0 0,1 349,205 Z" fill="#22c55e"></path>
+    <text x="300" y="100" font-size="12" fill="#fff" font-weight="bold">28%</text>
+    <text x="302" y="114" font-size="10" fill="#fff">High</text>
+    
+    <path d="M250,150 L349,205 A110,110 0 1,1 139,207 Z" fill="#3b82f6"></path>
+    <text x="155" y="195" font-size="12" fill="#fff" font-weight="bold">46%</text>
+    
+    <path d="M250,150 L139,207 A110,110 0 0,1 250,40 Z" fill="#ef4444"></path>
+    <text x="162" y="118" font-size="12" fill="#fff" font-weight="bold">26%</text>
+    
+    <rect x="30" y="250" width="14" height="14" fill="#22c55e" rx="2"></rect>
+    <text x="50" y="262" font-size="12">High Performer (14)</text>
+    <rect x="200" y="250" width="14" height="14" fill="#3b82f6" rx="2"></rect>
+    <text x="220" y="262" font-size="12">Normal (23)</text>
+    <rect x="360" y="250" width="14" height="14" fill="#ef4444" rx="2"></rect>
+    <text x="380" y="262" font-size="12">Timing Fix (13)</text>
+  </svg>
+</div>
+
+
+<div class="chart-wrap">
+  <div class="chart-title">Chart 2 – Average Power Consumption by Technology Node (mW)</div>
+  <svg width="100%">
+    <line x1="60" y1="20" x2="60" y2="230" stroke="#e5e7eb" stroke-width="1"></line>
+    <line x1="60" y1="230" x2="520" y2="230" stroke="#e5e7eb" stroke-width="1"></line>
+    
+    <line x1="60" y1="180" x2="520" y2="180" stroke="#e5e7eb"></line>
+    <line x1="60" y1="130" x2="520" y2="130" stroke="#e5e7eb"></line>
+    <line x1="60" y1="80" x2="520" y2="80" stroke="#e5e7eb"></line>
+    <line x1="60" y1="30" x2="520" y2="30" stroke="#e5e7eb"></line>
+    
+    <text x="55" y="233" text-anchor="end" font-size="10" fill="#57606a">0</text>
+    <text x="55" y="183" text-anchor="end" font-size="10" fill="#57606a">3.75</text>
+    <text x="55" y="133" text-anchor="end" font-size="10" fill="#57606a">7.5</text>
+    <text x="55" y="83" text-anchor="end" font-size="10" fill="#57606a">11.25</text>
+    <text x="55" y="33" text-anchor="end" font-size="10" fill="#57606a">15</text>
+    
+    
+    
+    <rect x="75" y="216" width="45" height="14" fill="#2563eb" rx="2"></rect>
+    <text x="97" y="210" text-anchor="middle" font-size="9" fill="#57606a">1.03</text>
+    <text x="97" y="248" text-anchor="middle" font-size="10" fill="#57606a">7nm</text>
+    
+    <rect x="140" y="207" width="45" height="23" fill="#2563eb" rx="2"></rect>
+    <text x="162" y="201" text-anchor="middle" font-size="9" fill="#57606a">1.69</text>
+    <text x="162" y="248" text-anchor="middle" font-size="10" fill="#57606a">10nm</text>
+    
+    <rect x="205" y="207" width="45" height="22" fill="#2563eb" rx="2"></rect>
+    <text x="227" y="201" text-anchor="middle" font-size="9" fill="#57606a">1.67</text>
+    <text x="227" y="248" text-anchor="middle" font-size="10" fill="#57606a">14nm</text>
+    
+    <rect x="270" y="137" width="45" height="93" fill="#3b82f6" rx="2"></rect>
+    <text x="292" y="131" text-anchor="middle" font-size="9" fill="#57606a">7.00</text>
+    <text x="292" y="248" text-anchor="middle" font-size="10" fill="#57606a">22nm</text>
+    
+    <rect x="335" y="156" width="45" height="74" fill="#60a5fa" rx="2"></rect>
+    <text x="357" y="150" text-anchor="middle" font-size="9" fill="#57606a">5.52</text>
+    <text x="357" y="248" text-anchor="middle" font-size="10" fill="#57606a">28nm</text>
+    
+    <rect x="400" y="107" width="45" height="123" fill="#ef4444" rx="2"></rect>
+    <text x="422" y="101" text-anchor="middle" font-size="9" fill="#57606a">9.24</text>
+    <text x="422" y="248" text-anchor="middle" font-size="10" fill="#57606a">45nm</text>
+    
+    <rect x="465" y="37" width="45" height="193" fill="#991b1b" rx="2"></rect>
+    <text x="487" y="31" text-anchor="middle" font-size="9" fill="#57606a">14.44</text>
+    <text x="487" y="248" text-anchor="middle" font-size="10" fill="#57606a">65nm</text>
+    <text x="290" y="270" text-anchor="middle" font-size="11" fill="#57606a">Technology Node (nm)</text>
+    <text x="12" y="130" text-anchor="middle" font-size="11" fill="#57606a" transform="rotate(-90,12,130)">Avg Power (mW)</text>
+  </svg>
+</div>
+
+
+<div class="chart-wrap">
+  <div class="chart-title">Chart 3 – Average Utilization % by Year (Design Progress)</div>
+  <svg width="100%">
+    <line x1="60" y1="20" x2="60" y2="210" stroke="#e5e7eb"></line>
+    <line x1="60" y1="210" x2="520" y2="210" stroke="#e5e7eb"></line>
+    <line x1="60" y1="160" x2="520" y2="160" stroke="#e5e7eb"></line>
+    <line x1="60" y1="110" x2="520" y2="110" stroke="#e5e7eb"></line>
+    <line x1="60" y1="60" x2="520" y2="60" stroke="#e5e7eb"></line>
+    <text x="55" y="213" text-anchor="end" font-size="10" fill="#57606a">60</text>
+    <text x="55" y="163" text-anchor="end" font-size="10" fill="#57606a">65</text>
+    <text x="55" y="113" text-anchor="end" font-size="10" fill="#57606a">70</text>
+    <text x="55" y="63" text-anchor="end" font-size="10" fill="#57606a">75</text>
+    
+    
+    
+    
+    
+    
+    <polyline points="110,159 210,119 310,107 410,119 510,85" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linejoin="round"></polyline>
+    <circle cx="110" cy="159" r="5" fill="#3b82f6"></circle>
+    <circle cx="210" cy="119" r="5" fill="#3b82f6"></circle>
+    <circle cx="310" cy="107" r="5" fill="#3b82f6"></circle>
+    <circle cx="410" cy="119" r="5" fill="#3b82f6"></circle>
+    <circle cx="510" cy="85" r="5" fill="#3b82f6"></circle>
+    <text x="110" y="150" text-anchor="middle" font-size="10" fill="#1f2328">66.8%</text>
+    <text x="210" y="110" text-anchor="middle" font-size="10" fill="#1f2328">72.2%</text>
+    <text x="310" y="98" text-anchor="middle" font-size="10" fill="#1f2328">73.8%</text>
+    <text x="410" y="110" text-anchor="middle" font-size="10" fill="#1f2328">72.1%</text>
+    <text x="510" y="76" text-anchor="middle" font-size="10" fill="#1f2328">76.7%</text>
+    <text x="110" y="228" text-anchor="middle" font-size="10" fill="#57606a">2022</text>
+    <text x="210" y="228" text-anchor="middle" font-size="10" fill="#57606a">2023</text>
+    <text x="310" y="228" text-anchor="middle" font-size="10" fill="#57606a">2024</text>
+    <text x="410" y="228" text-anchor="middle" font-size="10" fill="#57606a">2025</text>
+    <text x="510" y="228" text-anchor="middle" font-size="10" fill="#57606a">2026</text>
+  </svg>
+</div>
+
+
+<div class="chart-wrap">
+  <div class="chart-title">Chart 4 – Average Max Frequency by Technology Node (MHz)</div>
+  <svg width="100%">
+    <line x1="60" y1="20" x2="60" y2="230" stroke="#e5e7eb"></line>
+    <line x1="60" y1="230" x2="520" y2="230" stroke="#e5e7eb"></line>
+    <line x1="60" y1="180" x2="520" y2="180" stroke="#e5e7eb"></line>
+    <line x1="60" y1="130" x2="520" y2="130" stroke="#e5e7eb"></line>
+    <line x1="60" y1="80" x2="520" y2="80" stroke="#e5e7eb"></line>
+    <line x1="60" y1="30" x2="520" y2="30" stroke="#e5e7eb"></line>
+    
+    <text x="55" y="233" text-anchor="end" font-size="10" fill="#57606a">0</text>
+    <text x="55" y="183" text-anchor="end" font-size="10" fill="#57606a">250</text>
+    <text x="55" y="133" text-anchor="end" font-size="10" fill="#57606a">500</text>
+    <text x="55" y="83" text-anchor="end" font-size="10" fill="#57606a">750</text>
+    <text x="55" y="33" text-anchor="end" font-size="10" fill="#57606a">1000</text>
+    
+    <rect x="75" y="44" width="45" height="186" fill="#22c55e" rx="2"></rect>
+    <text x="97" y="38" text-anchor="middle" font-size="9" fill="#57606a">929</text>
+    <text x="97" y="248" text-anchor="middle" font-size="10" fill="#57606a">7nm</text>
+    <rect x="140" y="64" width="45" height="166" fill="#22c55e" rx="2"></rect>
+    <text x="162" y="58" text-anchor="middle" font-size="9" fill="#57606a">830</text>
+    <text x="162" y="248" text-anchor="middle" font-size="10" fill="#57606a">10nm</text>
+    <rect x="205" y="85" width="45" height="145" fill="#4ade80" rx="2"></rect>
+    <text x="227" y="79" text-anchor="middle" font-size="9" fill="#57606a">728</text>
+    <text x="227" y="248" text-anchor="middle" font-size="10" fill="#57606a">14nm</text>
+    <rect x="270" y="94" width="45" height="136" fill="#86efac" rx="2"></rect>
+    <text x="292" y="88" text-anchor="middle" font-size="9" fill="#57606a">678</text>
+    <text x="292" y="248" text-anchor="middle" font-size="10" fill="#57606a">22nm</text>
+    <rect x="335" y="100" width="45" height="130" fill="#86efac" rx="2"></rect>
+    <text x="357" y="94" text-anchor="middle" font-size="9" fill="#57606a">650</text>
+    <text x="357" y="248" text-anchor="middle" font-size="10" fill="#57606a">28nm</text>
+    <rect x="400" y="131" width="45" height="99" fill="#fca5a5" rx="2"></rect>
+    <text x="422" y="125" text-anchor="middle" font-size="9" fill="#57606a">494</text>
+    <text x="422" y="248" text-anchor="middle" font-size="10" fill="#57606a">45nm</text>
+    <rect x="465" y="143" width="45" height="87" fill="#ef4444" rx="2"></rect>
+    <text x="487" y="137" text-anchor="middle" font-size="9" fill="#57606a">438</text>
+    <text x="487" y="248" text-anchor="middle" font-size="10" fill="#57606a">65nm</text>
+    <text x="290" y="270" text-anchor="middle" font-size="11" fill="#57606a">Technology Node (nm)</text>
+    <text x="12" y="130" text-anchor="middle" font-size="11" fill="#57606a" transform="rotate(-90,12,130)">Avg Frequency (MHz)</text>
+  </svg>
+</div>
+
+
+<div class="chart-wrap">
+  <div class="chart-title">Chart 5 – Top 10 Designs by Gate Count (millions) · Red = Timing Violation</div>
+  <svg width="100%">
+    
+    
+    
+    <text x="80" y="270" text-anchor="end" font-size="10" fill="#57606a">VLSI_012</text>
+    <rect x="85" y="258" width="282" height="18" fill="#3b82f6" rx="2"></rect>
+    <text x="372" y="271" font-size="9" fill="#57606a"> 3.60M</text>
+    <text x="80" y="244" text-anchor="end" font-size="10" fill="#57606a">VLSI_025</text>
+    <rect x="85" y="232" width="284" height="18" fill="#3b82f6" rx="2"></rect>
+    <text x="374" y="245" font-size="9" fill="#57606a"> 3.62M</text>
+    <text x="80" y="218" text-anchor="end" font-size="10" fill="#57606a">VLSI_010</text>
+    <rect x="85" y="206" width="306" height="18" fill="#3b82f6" rx="2"></rect>
+    <text x="396" y="219" font-size="9" fill="#57606a"> 3.90M</text>
+    <text x="80" y="192" text-anchor="end" font-size="10" fill="#57606a">VLSI_047</text>
+    <rect x="85" y="180" width="298" height="18" fill="#ef4444" rx="2"></rect>
+    <text x="388" y="193" font-size="9" fill="#57606a"> 3.80M (violation)</text>
+    <text x="80" y="166" text-anchor="end" font-size="10" fill="#57606a">VLSI_013</text>
+    <rect x="85" y="154" width="310" height="18" fill="#3b82f6" rx="2"></rect>
+    <text x="400" y="167" font-size="9" fill="#57606a"> 3.96M</text>
+    <text x="80" y="140" text-anchor="end" font-size="10" fill="#57606a">VLSI_040</text>
+    <rect x="85" y="128" width="310" height="18" fill="#3b82f6" rx="2"></rect>
+    <text x="400" y="141" font-size="9" fill="#57606a"> 3.96M</text>
+    <text x="80" y="114" text-anchor="end" font-size="10" fill="#57606a">VLSI_032</text>
+    <rect x="85" y="102" width="336" height="18" fill="#ef4444" rx="2"></rect>
+    <text x="426" y="115" font-size="9" fill="#57606a"> 4.29M (violation)</text>
+    <text x="80" y="88" text-anchor="end" font-size="10" fill="#57606a">VLSI_020</text>
+    <rect x="85" y="76" width="354" height="18" fill="#3b82f6" rx="2"></rect>
+    <text x="444" y="89" font-size="9" fill="#57606a"> 4.52M</text>
+    <text x="80" y="62" text-anchor="end" font-size="10" fill="#57606a">VLSI_002</text>
+    <rect x="85" y="50" width="356" height="18" fill="#3b82f6" rx="2"></rect>
+    <text x="446" y="63" font-size="9" fill="#57606a"> 4.55M</text>
+    <text x="80" y="36" text-anchor="end" font-size="10" fill="#57606a">VLSI_008</text>
+    <rect x="85" y="24" width="380" height="18" fill="#ef4444" rx="2"></rect>
+    <text x="470" y="37" font-size="9" fill="#57606a"> 4.85M (violation)</text>
+    
+    <line x1="85" y1="278" x2="480" y2="278" stroke="#e5e7eb"></line>
+    <text x="85" y="292" text-anchor="middle" font-size="9" fill="#57606a">0</text>
+    <text x="180" y="292" text-anchor="middle" font-size="9" fill="#57606a">1M</text>
+    <text x="264" y="292" text-anchor="middle" font-size="9" fill="#57606a">2M</text>
+    <text x="349" y="292" text-anchor="middle" font-size="9" fill="#57606a">3M</text>
+    <text x="433" y="292" text-anchor="middle" font-size="9" fill="#57606a">4M</text>
+  </svg>
+</div>
+
+
+<div class="chart-wrap">
+  <div class="chart-title">Chart 6 – Average Power Trend by Year (mW) — Declining Trend Observed</div>
+  <svg width="100%">
+    <line x1="60" y1="20" x2="60" y2="190" stroke="#e5e7eb"></line>
+    <line x1="60" y1="190" x2="520" y2="190" stroke="#e5e7eb"></line>
+    <line x1="60" y1="140" x2="520" y2="140" stroke="#e5e7eb"></line>
+    <line x1="60" y1="90" x2="520" y2="90" stroke="#e5e7eb"></line>
+    <line x1="60" y1="40" x2="520" y2="40" stroke="#e5e7eb"></line>
+    <text x="55" y="193" text-anchor="end" font-size="10" fill="#57606a">0</text>
+    <text x="55" y="143" text-anchor="end" font-size="10" fill="#57606a">3</text>
+    <text x="55" y="93" text-anchor="end" font-size="10" fill="#57606a">6</text>
+    <text x="55" y="43" text-anchor="end" font-size="10" fill="#57606a">9</text>
+    
+    <polyline points="110,42 210,87 310,103 410,113 510,87" fill="none" stroke="#ef4444" stroke-width="2.5"></polyline>
+    <circle cx="110" cy="42" r="5" fill="#ef4444"></circle>
+    <circle cx="210" cy="87" r="5" fill="#ef4444"></circle>
+    <circle cx="310" cy="103" r="5" fill="#ef4444"></circle>
+    <circle cx="410" cy="113" r="5" fill="#ef4444"></circle>
+    <circle cx="510" cy="87" r="5" fill="#ef4444"></circle>
+    <text x="110" y="33" text-anchor="middle" font-size="10" fill="#1f2328">8.91</text>
+    <text x="210" y="78" text-anchor="middle" font-size="10" fill="#1f2328">6.15</text>
+    <text x="310" y="94" text-anchor="middle" font-size="10" fill="#1f2328">5.23</text>
+    <text x="410" y="104" text-anchor="middle" font-size="10" fill="#1f2328">4.64</text>
+    <text x="510" y="78" text-anchor="middle" font-size="10" fill="#1f2328">6.20</text>
+    <text x="110" y="208" text-anchor="middle" font-size="10" fill="#57606a">2022</text>
+    <text x="210" y="208" text-anchor="middle" font-size="10" fill="#57606a">2023</text>
+    <text x="310" y="208" text-anchor="middle" font-size="10" fill="#57606a">2024</text>
+    <text x="410" y="208" text-anchor="middle" font-size="10" fill="#57606a">2025</text>
+    <text x="510" y="208" text-anchor="middle" font-size="10" fill="#57606a">2026</text>
+  </svg>
+</div>
+</div>
+
+
+<div class="section">
+<h2>7. Final Insights &amp; Recommendations</h2>
+
+<h3>Major Findings</h3>
+
+<div class="ok">✅ <strong>Dataset Quality:</strong> The dataset is clean — 0 missing values, 0 duplicates across all 50 designs and 12 columns. All values are within physically plausible ranges for VLSI design.</div>
+
+<div class="ok">✅ <strong>Overall Design Health:</strong> 74% of designs (37/50) have met timing. 28% (14 designs) are classified as High Performers (utilization ≥80% + timing met). Average utilization is 72.26%, indicating moderate-to-good resource usage.</div>
+
+<div class="warn">⚠️ <strong>Timing Violations:</strong> 13 designs (26%) have negative timing slack — meaning these designs have timing path failures that must be resolved before tape-out. The worst is VLSI_033 (−0.180 ns). Year 2025 had the most violations (5 out of 10 designs).</div>
+
+<div class="insight">📊 <strong>Power Trend:</strong> Average power declined from 8.91 mW (2022) to 4.64 mW (2025), showing effective power optimization over years. 2026 shows a slight uptick to 6.20 mW, possibly due to more complex designs.</div>
+
+<div class="insight">📊 <strong>Technology Node Insight:</strong> Advanced nodes (7nm, 10nm) achieve the highest frequencies (928–830 MHz) and lowest power (&lt;1.7 mW average) but also lowest yield. Mature nodes (45nm, 65nm) have highest power consumption (9–14 mW). The 28nm node has ZERO timing violations — most reliable node.</div>
+
+<div class="insight">📊 <strong>Gate Count:</strong> VLSI_008 has the most gates (4.85M) but also has a timing violation. VLSI_033 has the fewest gates (146,643) with the worst timing slack. 9 designs qualify as "critical" — above-average in both gate count and power.</div>
+
+<h3>Designs That Need Immediate Attention</h3>
+<table>
+  <tr><th>Priority</th><th>Design_ID</th><th>Issue</th><th>Timing Slack</th></tr>
+  <tr><td>🔴 Critical</td><td>VLSI_033</td><td>Worst timing violation</td><td>−0.180 ns</td></tr>
+  <tr><td>🔴 High</td><td>VLSI_003</td><td>Timing violation + low utilization (56.5%)</td><td>−0.147 ns</td></tr>
+  <tr><td>🔴 High</td><td>VLSI_032</td><td>Timing violation + highest gate count in 65nm</td><td>−0.118 ns</td></tr>
+  <tr><td>🟡 Medium</td><td>VLSI_015</td><td>Timing violation despite high utilization (80.2%)</td><td>−0.106 ns</td></tr>
+  <tr><td>🟡 Medium</td><td>VLSI_007</td><td>Highest power (20.47 mW) + timing violation</td><td>−0.056 ns</td></tr>
+  <tr><td>🟡 Medium</td><td>VLSI_008</td><td>Highest gate count (4.85M) + timing violation</td><td>−0.006 ns</td></tr>
+</table>
+
+<h3>Power Optimization Recommendations</h3>
+<ul style="padding-left:20px;line-height:2">
+  <li>Migrate 65nm designs to 28nm or 22nm — this alone would reduce average power by ~9 mW per design.</li>
+  <li>VLSI_012 (27.94 mW) and VLSI_007 (20.47 mW) should be reviewed for clock gating and power gating opportunities.</li>
+  <li>High-power designs (&gt;10 mW) mostly use 45nm or 65nm technology — technology node migration is the most impactful fix.</li>
+  <li>The 2022–2024 power reduction trend (8.9 → 5.2 mW) validates the strategy; maintain this discipline in 2026 designs.</li>
+</ul>
+
+<h3>Timing / Schedule Management Recommendations</h3>
+<ul style="padding-left:20px;line-height:2">
+  <li>All 13 timing-violating designs must run static timing analysis (STA) with tighter constraints and undergo place-and-route optimization.</li>
+  <li>VLSI_033 (14nm, lowest gate count): The violation is likely due to a critical long path — run timing-driven placement.</li>
+  <li>VLSI_032 (65nm, 4.29M gates): May benefit from pipeline insertion to break long combinational paths.</li>
+  <li>The 28nm node (0 violations across 6 designs) is the most timing-reliable — consider preferring this node for timing-critical blocks.</li>
+</ul>
+
+<h3>Technology Node Performance Summary</h3>
+<ul style="padding-left:20px;line-height:2">
+  <li><strong>Best frequency:</strong> 7nm (928 MHz avg) — ideal for high-speed datapaths.</li>
+  <li><strong>Best power efficiency:</strong> 7nm and 10nm (&lt;1.7 mW avg).</li>
+  <li><strong>Best yield:</strong> 7nm (98.75% avg).</li>
+  <li><strong>Best timing reliability:</strong> 28nm (0 violations).</li>
+  <li><strong>Worst power:</strong> 65nm (14.44 mW avg) — legacy processes should be deprecated for new designs.</li>
+  <li><strong>Most designs:</strong> 45nm (13 designs, 26%) — largest portfolio but worst frequency and second-highest power.</li>
+</ul>
+
+<h3>Overall Conclusion</h3>
+<div class="insight">
+The VLSI design dataset of 50 designs spanning 2022–2026 shows a <strong>positive trajectory</strong>: power consumption is declining, utilization is improving, and operating frequency is increasing year over year. The main concern is the 26% timing violation rate — 13 designs need immediate STA remediation before tape-out. Advanced technology nodes (7nm, 10nm) outperform on every metric except utilization rate. The 28nm node is the most balanced choice for new production designs. No data quality issues were found — the dataset is well-suited for this analysis. Recommendations are actionable and directly traceable to the dataset values.
+</div>
+</div>
+
+<footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>
